@@ -1,0 +1,8 @@
+---
+
+- name: Deploy prometheus alerts
+  ansible.builtin.template:
+    src: prometheus/alerts.yml
+    dest: /etc/prometheus/alerts/rspamd-rules.yml
+    mode: '0644'
+  tags: prometheus

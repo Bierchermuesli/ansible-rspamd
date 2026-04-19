@@ -1,0 +1,24 @@
+galaxy_info:
+  author: bierchermuesli
+  description: Install and configure Rspamd spam filter from the official apt-stable repository
+  license: MIT
+  min_ansible_version: "2.12"
+
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - bullseye
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+
+  galaxy_tags:
+    - rspamd
+    - mail
+    - spam
+    - filter
+    - security
+
+dependencies: []

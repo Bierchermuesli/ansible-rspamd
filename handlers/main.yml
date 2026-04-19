@@ -1,0 +1,28 @@
+---
+# handlers file for bierchermueslis-rspamd
+- name: Restart rspamd
+  ansible.builtin.systemd:
+    name: rspamd
+    state: reloaded
+
+- name: Restart AppArmor service
+  ansible.builtin.systemd:
+    name: apparmor
+    state: restarted
+    no_block: true
+
+- name: Restart postfix
+  ansible.builtin.service:
+    name: postfix
+    state: restarted
+
+- name: Restart tinyproxy
+  ansible.builtin.systemd:
+    name: tinyproxy
+    state: restarted
+
+- name: Restart nftables
+  ansible.builtin.systemd:
+    name: nftables
+    state: restarted
+    no_block: true

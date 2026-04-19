@@ -1,0 +1,47 @@
+---
+
+- name: Create local configuration files
+  notify: Restart rspamd
+  ansible.builtin.template:
+    src: 'conf/{{ file }}'
+    dest: '/etc/rspamd/local.d/{{ file }}'
+    mode: '0644'
+  loop:
+    - classifier-bayes.conf
+    - logging.conf
+    - milter_headers.conf
+    - phishing.conf
+    - redis.conf
+    - replies.conf
+    # - surbl.conf
+    - rbl.conf    
+    - url_reputation.conf
+    - url_tags.conf
+    - options.conf
+    - multimap.conf
+    - worker-controller.inc
+    - worker-normal.inc
+    - worker-proxy.inc
+    - antivirus.conf
+  loop_control:
+    loop_var: file
+  tags: config
+
+
+- name: Create maps configurion files
+  notify: Restart rspamd
+  ansible.builtin.template:
+    src: 'maps/{{ file }}'
+    dest: '/etc/rspamd/local.d/{{ file }}'
+    mode: '0644'
+    owner: "_rspamd"
+    group: "_rspamd"
+  loop:
+    - blacklist_from.map
+    - blacklist_subject.map
+    - country_scores.map
+    - whitelist_sender_domain.map
+    - whitelist_sender_ip.map
+  loop_control:
+    loop_var: file
+  tags: config

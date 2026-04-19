@@ -1,0 +1,18 @@
+---
+# defaults file for bierchermueslis-rspamd
+rspamd_pkgs:
+  - rspamd
+
+rspamd_redis: 127.0.0.1
+rspamd_password: ChangeMe
+rspamd_debug: false
+rspamd_bind: localhost # * for any
+rspamd_redis_password: ~
+
+rspamd_local_addrs:
+  - 192.168.0.0/16
+  - 10.0.0.0/8
+  - 172.16.0.0/12
+  - fd00::/8
+  - 169.254.0.0/16
+  - fe80::/10

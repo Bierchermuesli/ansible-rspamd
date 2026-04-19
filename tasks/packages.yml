@@ -1,0 +1,40 @@
+---
+
+- name: Add rspamd apt repository
+  block:
+    - name: rspamd | ensure keyrings dir exists
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: '0755'
+
+    - name: rspamd | remove legacy .asc repo entries
+      ansible.builtin.apt_repository:
+        repo: "{{ item }}"
+        state: absent
+      loop:
+        - "deb [signed-by=/etc/apt/keyrings/rspamd.asc] http://rspamd.com/apt-stable/ {{ ansible_distribution_release }} main"
+        - "deb-src [signed-by=/etc/apt/keyrings/rspamd.asc] http://rspamd.com/apt-stable/ {{ ansible_distribution_release }} main"
+
+    - name: rspamd | download and dearmor GPG key
+      ansible.builtin.shell:
+        cmd: wget -O- https://rspamd.com/apt-stable/gpg.key | gpg --dearmor > /etc/apt/keyrings/rspamd.gpg
+        creates: /etc/apt/keyrings/rspamd.gpg
+
+    - name: RSPAM Repo
+      ansible.builtin.apt_repository:
+        repo: "deb [signed-by=/etc/apt/keyrings/rspamd.gpg] http://rspamd.com/apt-stable/ {{ ansible_distribution_release }} main"
+        state: present
+
+    - name: RSPAM Repo src
+      ansible.builtin.apt_repository:
+        repo: "deb-src [signed-by=/etc/apt/keyrings/rspamd.gpg] http://rspamd.com/apt-stable/ {{ ansible_distribution_release }} main"
+        state: present
+
+
+
+
+- name: Install rspamd packages
+  ansible.builtin.apt:
+    name: '{{ rspamd_pkgs }}'
+    state: present

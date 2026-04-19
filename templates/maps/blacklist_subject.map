@@ -1,0 +1,93 @@
+# Regexen welche bei SGR gut funktionieren...
+# Erotik
+/.*(Viagra|Virilblue).*/i
+/Wiederherstellung.*gelenke/i
+/Wiederherstellung.*Operation/i
+/Made in .*18/i
+/.*v[i!1][a@]gr[a@].*/i
+/.*blaue.*pille.*/i
+/.*(voegeln|ficken).*/i
+/sex[^yu]/i    
+/.*erektion.*/i
+/.*\spoten.\s.*/i
+/.*\spotenzmittel.*/i
+/.*\spotenzschwach.*/i
+/.*impotent.*/i
+/.*(penis|pimmel|schwanz).*/i
+/.*orgasmus.*/i
+/.*(flaute|versagen|unbefried).*\s(bett|kiste)[.!?]*?$/i
+/.*hose.*schlaff.*/i
+/.*Dating.*/
+/.*(frau|girl|teen|ding|maedchen).*(reiten|verfuehren|zaehmen|vernaschen)[.!?]*?$/i
+/.*liebe.*machen.*/i
+
+# Medizin
+/.*diskret.*(shop|apotheke|klick).*/i
+/.*(pille|pills|tablette|medicin|generika|Circulaxil|Gluconol|Hondrostrong).*/i
+/.*(Gelenk.*Papillome|Gelenkschmerzen|hormon|H.morrhoiden|Warzen|Hypert|Prosta|Krampfadern|hallux|Psoriasis|Pronostic|Diabetes|Alkoholis).*/i
+/.*Herz(klopfen|stolpfen|störungen|stoerungen|flatt|zarrhythmien|rhyt).*/i
+/.*(liebesapotheke|liebesmedizin).*/i
+/.*(Formel|Regulierung).*Blutwerte.*/i
+/.*(zept|ezep|ptfrei|rezept-frei).*/i
+/.*(Entgiftung|kur|detox).*/
+/.*wirkung.voller.*/
+/.*Wirksam.*Mittel./i
+/.*Ef*ektive Behandlung.*/
+/.*kann.*geheilt.*/i
+/.*Kilo.*/i FOO:10
+/.*(Gewichtsverlust|Schlankheit|perte de poids).*/i
+/.*das Schlimmste.*/i
+/.*(Bolaxol|muskelaufbau).*/i
+/.*Testosteronspie.*/ FOO:20
+
+# Stupdi prefixes
+/^llaffer.*/ START:20
+/^sgrosser.*/ START:20
+/^input.*/ START:20
+/^stadlen.*/ START:49
+/^heafen.*/ START:15
+/^%User_name.*/ START:20
+
+#Geld / Macht
+/.*(visa|mastercard|tablette|medikament|pille|pharma|mittel).*/i
+/.*(your account|withdraw|your balance has|now rich).*\d+.*/i
+.*(spende|disposez|Kreditangebot|Kreditrahmen).*[\d\s,.$£€]*
+/.*Geheime.*Investitionen.*/i
+/Vertraulich.*verbind.*diskret/i
+/.*reich.*(sein|werden|mit).*/i
+/.*macht reich.*/
+/.*starke.*Waffe.*/i
+/.*Löwen.*System macht Deutsche Bürger reich!/i
+/.*Bitcoin Rally.*/
+/.*maximale Rendite.*/
+/Altersvorsorge mit ETF/
+
+#Delivery
+/.*Sofortig.*/i
+/.*Paketversand.*/
+/.*Willkommenspaket.*/i
+/.*Holen.*ausgesetztes.*Paket.*/i
+/i.Sie wurden ausgewählt.*/i
+
+#Produkte
+/samsung.*anzurufen/i
+/.*nachricht.*samsung/i
+/.*doomed.*/i
+/.*Ninja.*Air.*Fryer.*/i
+/.*iPhone.*Belohnung.*/i
+/.*Maximales.*WLAN.*/i
+/Wichtig.Important/i
+/.*Louis.*Vuitton.*/i
+/.*Antihaftbeschichtung.*/i
+/.*bald.*Belohnung.*/i
+/.*\#1 in der Schweiz.*/i
+/Die Nummer 1.*/i
+/Wie kann man mit Hilfe.*/i
+/Ihrer Rechnung .* bezahlt*/i
+/.*Geschenkoption.*/i
+/.*Schwarzschimmel.*/
+
+#Social
+/Message from Instagram @.*/i
+/(Ukrainerinnen|ukrainischen).*/i
+/Verabreden.*Frau.*/i

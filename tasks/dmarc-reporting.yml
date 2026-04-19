@@ -1,0 +1,9 @@
+---
+
+- name: Create local configuration files
+  notify: Restart rspamd
+  ansible.builtin.template:
+    src: conf/dmarc.conf
+    dest: /etc/rspamd/local.d/dmarc.conf
+    mode: '0644'
+  tags: dmarc
